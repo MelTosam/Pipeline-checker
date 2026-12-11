@@ -1,4 +1,25 @@
-with open("workflow.yml", encoding="utf-8") as f:
+# with open("workflow_role.yml", encoding="utf-8") as f:
+#     for line in f.readlines():
+#         if "aws-access-key-id" in line.lower():
+#             print("STORED KEYS found")
+#         if "role-to-assume" in line.lower():
+#             print("TEMPORARY ROLE found")
+
+with open("test_both.yml", encoding="utf-8") as f:
+    found_keys = False
+    found_role = False
     for line in f.readlines():
         if "aws-access-key-id" in line.lower():
-            print("STORED KEYS found")
+            found_keys = True
+        if "role-to-assume" in line.lower():
+            found_role = True   
+
+
+if found_keys and not found_role:
+    print("stored keys found")
+if found_role and not found_keys:
+    print("role to assume found")    
+if found_keys and found_role:
+    print("both found, check by hand")
+if not found_keys and not found_role:
+    print("no AWS login found")        
