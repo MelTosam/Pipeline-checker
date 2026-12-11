@@ -1,5 +1,5 @@
 # Pipeline-checker
-Small script that chrcks GITHUB Actions workflow files for risky AWS login settings. Work in progress
+Small script that checks GITHUB Actions workflow files for risky AWS login settings. Work in progress
 
 ## Status
 Work in progress. Right now, it checks one thing: whether a workflow logs into AWS with stored access keys.
