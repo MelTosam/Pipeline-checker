@@ -17,7 +17,7 @@
 
       
 from pathlib import Path
-shelf = Path("tests")
+shelf = Path(input("which folder do you want to scan? "))
 for item in shelf.glob("*.yml"):
     print(item)
     with open(item, encoding="utf-8") as f:
